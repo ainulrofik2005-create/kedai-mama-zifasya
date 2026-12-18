@@ -1,0 +1,3 @@
+[build]
+  publish = "frontend"
+  command = "node scripts/check-menu.cjs"
