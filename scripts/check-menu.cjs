@@ -23,10 +23,13 @@ for(const p of menu) {
 function readSize(name) {return fs.statSync(path.join(root,name)).size}
 const html = read('index.html');
 for (const [,url] of html.matchAll(/(?:src|href)="([^"#]+)"/g))assert(readSize(url)>0,url);
+const previewImage = 'assets/wa-preview-menu.jpg';
+const previewSize = readSize(previewImage);
+assert(previewSize > 0 && previewSize < 600_000, 'Gambar pratinjau WhatsApp harus di bawah 600 KB.');
 for(const file of fs.readdirSync(root,{recursive:true})) {
   const name = file.split(path.sep).join('/');
   if(fs.statSync(path.join(root,name)).isDirectory()) continue;
-  assert(/^(index\.html|_headers|js\/(config|app|menu)\.js|css\/app\.css|assets\/(logo\.svg|fonts\/[\w.-]+\.(woff2|txt)|menu\/[\w-]+\.webp))$/.test(name),'File di luar menu publik: '+name);
+  assert(name === previewImage || /^(index\.html|_headers|js\/(config|app|menu)\.js|css\/app\.css|assets\/(logo\.svg|fonts\/[\w.-]+\.(woff2|txt)|menu\/[\w-]+\.webp))$/.test(name),'File di luar menu publik: '+name);
   if(/\.(js|html)$/.test(name)){
     assert(!/pos_token|APP_CONFIG|API_BASE_URL|auth\/login|initialAccounts|admin1234|cordova\.js|password-form|stock-form/.test(read(name)), 'Kode kasir ditemukan di '+name);
   }
